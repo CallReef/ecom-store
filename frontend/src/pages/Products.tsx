@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { useQuery } from 'react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { productsAPI } from '@/lib/api'
@@ -38,9 +38,9 @@ export const Products: React.FC = () => {
   const [page, setPage] = useState(1)
 
   // Fetch products
-  const { data: productsData, isLoading: productsLoading } = useQuery(
-    ['products', search, categoryId, minPrice, maxPrice, page],
-    () => productsAPI.getProducts({
+  const { data: productsData, isLoading: productsLoading } = useQuery({
+    queryKey: ['products', search, categoryId, minPrice, maxPrice, page],
+    queryFn: () => productsAPI.getProducts({
       search: search || undefined,
       category_id: categoryId,
       min_price: minPrice,
@@ -48,16 +48,14 @@ export const Products: React.FC = () => {
       page,
       limit: 12
     }),
-    {
-      keepPreviousData: true
-    }
-  )
+    placeholderData: keepPreviousData,
+  })
 
   // Fetch categories
-  const { data: categories } = useQuery(
-    'categories',
-    () => productsAPI.getCategories()
-  )
+  const { data: categories } = useQuery({
+    queryKey: ['categories'],
+    queryFn: () => productsAPI.getCategories(),
+  })
 
   const products = productsData?.data?.items || []
   const totalPages = productsData?.data?.pages || 1
