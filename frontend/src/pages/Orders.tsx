@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { useQuery } from 'react-query'
+import { useQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ordersAPI } from '@/lib/api'
@@ -12,10 +12,10 @@ import { Package, Eye, Calendar, CreditCard } from 'lucide-react'
 
 export const Orders: React.FC = () => {
   const router = useRouter()
-  const { data: orders, isLoading } = useQuery(
-    'orders',
-    () => ordersAPI.getOrders()
-  )
+  const { data: orders, isLoading } = useQuery({
+    queryKey: ['orders'],
+    queryFn: () => ordersAPI.getOrders(),
+  })
 
   const getStatusColor = (status: string) => {
     switch (status) {
