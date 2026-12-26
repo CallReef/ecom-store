@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { useQuery } from 'react-query'
+import { useQuery } from '@tanstack/react-query'
 import { productsAPI } from '@/lib/api'
 import { useCart } from '@/contexts/CartContext'
 import { Button } from '@/components/ui/button'
@@ -21,21 +21,17 @@ export const ProductDetail: React.FC = () => {
 
   const id = params?.id as string
 
-  const { data: product, isLoading } = useQuery(
-    ['product', id],
-    () => productsAPI.getProduct(Number(id)),
-    {
-      enabled: !!id
-    }
-  )
+  const { data: product, isLoading } = useQuery({
+    queryKey: ['product', id],
+    queryFn: () => productsAPI.getProduct(Number(id)),
+    enabled: !!id,
+  })
 
-  const { data: reviews } = useQuery(
-    ['product-reviews', id],
-    () => productsAPI.getProductReviews(Number(id)),
-    {
-      enabled: !!id
-    }
-  )
+  const { data: reviews } = useQuery({
+    queryKey: ['product-reviews', id],
+    queryFn: () => productsAPI.getProductReviews(Number(id)),
+    enabled: !!id,
+  })
 
   const handleAddToCart = async () => {
     if (!product?.data) return
