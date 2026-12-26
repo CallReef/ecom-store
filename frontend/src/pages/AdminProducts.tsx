@@ -93,22 +93,20 @@ export const AdminProducts: React.FC = () => {
   )
 
   // Delete product mutation
-  const deleteProductMutation = useMutation(
-    (id: number) => adminAPI.deleteProduct(id),
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries('admin-products')
-        toast({ title: "Product deleted successfully" })
-      },
-      onError: (error: any) => {
-        toast({
-          title: "Error deleting product",
-          description: error.response?.data?.detail || "Failed to delete product",
-          variant: "destructive"
-        })
-      }
+  const deleteProductMutation = useMutation({
+    mutationFn: (id: number) => adminAPI.deleteProduct(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-products'] })
+      toast({ title: "Product deleted successfully" })
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error deleting product",
+        description: error.response?.data?.detail || "Failed to delete product",
+        variant: "destructive"
+      })
     }
-  )
+  })
 
   const resetForm = () => {
     setFormData({
