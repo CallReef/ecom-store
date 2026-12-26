@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { useQuery, useMutation, useQueryClient } from 'react-query'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { adminAPI, productsAPI } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -45,23 +45,22 @@ export const AdminProducts: React.FC = () => {
   })
 
   // Fetch products
-  const { data: products, isLoading } = useQuery(
-    'admin-products',
-    () => adminAPI.getAllProducts()
-  )
+  const { data: products, isLoading } = useQuery({
+    queryKey: ['admin-products'],
+    queryFn: () => adminAPI.getAllProducts(),
+  })
 
   // Fetch categories
-  const { data: categories } = useQuery(
-    'categories',
-    () => productsAPI.getCategories()
-  )
+  const { data: categories } = useQuery({
+    queryKey: ['categories'],
+    queryFn: () => productsAPI.getCategories(),
+  })
 
   // Create product mutation
-  const createProductMutation = useMutation(
-    (productData: any) => adminAPI.createProduct(productData),
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries('admin-products')
+  const createProductMutation = useMutation({
+    mutationFn: (productData: any) => adminAPI.createProduct(productData),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-products'] })
         toast({ title: "Product created successfully" })
         resetForm()
       },
@@ -76,11 +75,10 @@ export const AdminProducts: React.FC = () => {
   )
 
   // Update product mutation
-  const updateProductMutation = useMutation(
-    ({ id, data }: { id: number; data: any }) => adminAPI.updateProduct(id, data),
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries('admin-products')
+  const updateProductMutation = useMutation({
+    mutationFn: ({ id, data }: { id: number; data: any }) => adminAPI.updateProduct(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-products'] })
         toast({ title: "Product updated successfully" })
         resetForm()
       },
@@ -275,7 +273,7 @@ export const AdminProducts: React.FC = () => {
               </div>
 
               <div className="flex space-x-2">
-                <Button type="submit" disabled={createProductMutation.isLoading || updateProductMutation.isLoading}>
+                <Button type="submit" disabled={createProductMutation.isPending || updateProductMutation.isPending}>
                   {editingProduct ? 'Update Product' : 'Create Product'}
                 </Button>
                 <Button type="button" variant="outline" onClick={resetForm}>
