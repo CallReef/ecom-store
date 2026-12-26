@@ -1,5 +1,7 @@
 # E-Commerce Store
 
+[![CI](https://github.com/CallReef/ecom-store/actions/workflows/ci.yml/badge.svg)](https://github.com/CallReef/ecom-store/actions/workflows/ci.yml)
+
 A modern, full-stack e-commerce application built with FastAPI, Next.js 16, PostgreSQL, and Stripe integration.
 
 ## ✨ Features
@@ -43,16 +45,16 @@ ecom-store/
 │   ├── auth.py           # Authentication logic
 │   ├── middleware.py      # Custom middleware
 │   └── main.py           # FastAPI application
-├── frontend/             # Next.js 16 frontend
-│   ├── pages/            # Pages Router
+├── frontend/             # Next.js 16 frontend (Pages Router)
+│   ├── pages/            # Route pages (index, products, cart, checkout, ...)
 │   ├── src/
 │   │   ├── components/   # React components
-│   │   ├── pages/        # Page components
-│   │   ├── contexts/     # React contexts
-│   │   └── hooks/        # Custom hooks
-│   ├── package.json      # Bun dependencies
+│   │   └── contexts/     # React contexts
+│   ├── app_backup/       # Legacy App Router version kept for reference
+│   ├── package.json      # Node.js dependencies
 │   └── next.config.js    # Next.js configuration
 ├── docker-compose.yml    # Docker services
+├── .env.example         # Example environment variables
 ├── .gitignore           # Git ignore rules
 └── README.md            # This file
 ```
@@ -60,7 +62,7 @@ ecom-store/
 ## 🚀 Quick Start
 
 ### Prerequisites
-- **Python 3.12+** for backend
+- **Python 3.11+** for backend
 - **Bun** for frontend package management
 - **PostgreSQL** database
 - **Stripe** account for payments
@@ -108,6 +110,22 @@ SENDGRID_API_KEY=your_sendgrid_api_key
 NEXT_PUBLIC_API_URL=http://localhost:8000
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_publishable_key
 ```
+
+## 🧪 Testing
+
+```bash
+# Backend tests
+cd backend && python -m pytest tests/ -v
+
+# Frontend production build
+cd frontend && npm run build
+```
+
+## 🔄 Continuous Integration
+
+Every push runs the backend test suite and a production build of the frontend in
+GitHub Actions - see the badge at the top of this file. The workflow lives in
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## 🎯 Key Features Explained
 
