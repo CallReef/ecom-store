@@ -230,6 +230,14 @@ We welcome contributions! Please follow these steps:
 - Add tests for new features
 - Update documentation as needed
 
+## 📸 Live demo
+
+Screenshots captured from a local run of this project:
+
+[![ecom-store demo](https://callreef-demos.space.mcode.io/assets/ecom-store.png)](https://callreef-demos.space.mcode.io)
+
+**[View the full demo gallery →](https://callreef-demos.space.mcode.io)** — the other projects in this portfolio are captured there too.
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
